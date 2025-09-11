@@ -1,0 +1,117 @@
+server:
+  port: 11109
+  servlet:
+    context-path: /liquidaciones
+
+# THESE VALUES ARE NECESARY FOR PROXY CONFIGURATION ON VIGO         
+proxy:
+  host: ${PROXY_HOST}
+  port: ${PROXY_PORT}
+  user: ${PROXY_USER}
+  pass: ${PROXY_PASS}
+  filter: ${PROXY_FILTER}
+
+dehu:
+  num_reintentos_max: 3
+  data:
+    receptor:
+      nif: P3605700H
+      name: Concello de Vigo
+    titular:
+      nif: P3605700H
+    docum:
+      unr: 9999
+  service:
+    keystorePath: /keystore/keystore.jks
+    certificateAlias: (lp_qsep_m_es_p12_344_1825_sw_kpsc)_p3605700h
+    # Secret
+    keystorePassword: ${DEHU_SERVICE_KEYSTORE_PASS}
+    # Secret
+    certificatePassword: ${DEHU_SERVICE_KEYSTORE_CERTIFICATE_PASS}
+    alfresco:
+      uri: ${DEHU_ALFRESCO_URI}
+      user: ${DEHU_ALFRESCO_USER}
+      # Secret
+      password: ${DEHU_SERVICE_ALFRESCO_PASS}
+      uuidParentFolder: ${DEHU_ALFRESCO_UUID_PARENT_FOLDER}
+    readTimeoutMinutes: ${DEHU_SERVICE_READ_TIMEOUT_MINUTES}
+
+sujetos:
+  esbLoginUrl: ${SUJETOS_LOGIN_URL}
+  esbApp: ${SUJETOS_ESB_APP}
+  esbUser: ${SUJETOS_ESB_USER}
+  # Secret
+  esbPassword: ${SUJETOS_ESB_PASS}
+  baseUrl: ${SUJETOS_BASE_URL}
+  user: ${SUJETOS_USER}
+  # Secret
+  password: ${SUJETOS_PASS}
+  aplicacionOrigen: ${SUJETOS_APP_ORIGEN}
+  origenDatosInteresado: ${SUJETOS_ORIGEN_DATOS_INTERESADO}
+
+xem:
+  usuario: ${XEM_USER}
+  servicioDestino: ${XEM_SERVICIO_DESTINO}
+  tramiteDehu: ${XEM_TRAMITE_DEHU}
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    # Secret
+    password: ${SPRING_DATASOURCE_PASS}
+    driver-class-name: com.informix.jdbc.IfxDriver
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: ${SPRING_JPA_HIBERNATE_FORMAT_SQL}
+        generate_statistics: ${SPRING_JPA_HIBERNATE_GENERATE_STATISTICS}
+        ddl-auto: none
+  mail:
+    default-encoding: UTF-8
+    host: ${SPRING_MAIL_HOST}
+    port: ${SPRING_MAIL_PORT}
+    # Secret
+    password: ${SPRING_MAIL_PASS}
+    username: ${SPRING_MAIL_USERNAME}
+    protocol: ${SPRING_MAIL_PROTOCOL}
+    test-connection: ${SPRING_MAIL_TEST_CONNECTION}
+    properties:
+      mail.smtp:
+        from: ${SPRING_MAIL_SMTP_FROM}
+        auth: ${SPRING_MAIL_SMTP_AUTH}
+      mail.smtp.starttls.enable: ${SPRING_MAIL_SMTP_STARTTLS}
+
+mail:
+  recipient: ${SPRING_MAIL_RECIPIENT}
+  data:
+    subject: Ejecución del proceso automático de descarga de notificaciones y comunicaciones de la DEHU
+    errorLocaliza:
+      body: |
+        <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Error en el Proceso Automático</title><style>  body {    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;    background-color: #f4f4f4;    margin: 0;    padding: 0;  }  .container {    background-color: #fff;    width: 100%;    max-width: 600px;    margin: 20px auto;    padding: 20px;    box-shadow: 0 0 10px rgba(0,0,0,0.1);    border-radius: 8px;  }  .header {    background-color: #f44336; color: #ffffff; padding: 10px; text-align: center; border-radius: 8px 8px 0 0;  }  .content {    padding: 20px;    text-align: center;  } .notCenter { text-align: left !important; } .footer {    background-color: #ddd;    color: #333;    text-align: center;    padding: 10px;    border-radius: 0 0 8px 8px;  }</style></head><body><div class="container">  <div class="header"> Error en el Servicio Automático </div>  <div class="content">    <p>Se ha producido un error en la petición del localiza durante la ejecución del proceso automático de descarga de notificaciones y comunicaciones de la DEHU.</p>    <p><strong>No se ha procesado ningún envío.</strong></p>  <div class="notCenter"><hr> Tiempo ejecución: <strong>%{executionTime}</strong></div></div>  <div class="footer">    <p>Este mensaje se generó automáticamente, por favor no responda a este correo electrónico.</p>  </div></div></body></html>
+    body: |
+      <!DOCTYPE html><html><head><style>body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; } .container { background-color: #fff; width: 100%; max-width: 600px; margin: 20px auto; padding: 20px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); border-radius: 8px; } .header { background-color: #f44336; color: #ffffff; padding: 10px; text-align: center; border-radius: 8px 8px 0 0; } .content { padding: 20px; /* text-align: center; */ } .footer { background-color: #ddd; color: #333; text-align: center; padding: 10px; border-radius: 0 0 8px 8px; }</style></head><body><div class="container"><div class="header">Resumen de Procesamiento</div><div class="content"><br>%{successfullNotificationsSection}<br>%{failedNotificationsSection}%{failedComunicationsSection} <hr> Tiempo ejecución: <strong>%{executionTime}</strong> </div> <div class="footer">Este es un correo electrónico automático, por favor no responder.</div></div></body></html>
+
+registro:
+  api:
+    codigoOficina: ${REGISTRO_API_CODIGO_OFICINA}
+    descripcionOficina: ${REGISTRO_API_DESCRIPCION_OFICINA}
+    codigoUnidadTramitadora: ${REGISTRO_API_CODIGO_UNIDAD_TRAMITADORA}
+    descripcionUnidadTramitadora: ${REGISTRO_API_DESCRIPCION_UNIDAD_TRAMITADORA}
+    loginUrl: ${REGISTRO_API_LOGIN_URL}
+    registroUrl: ${REGISTRO_API_REGISTRO_URL}
+    auth:
+      authorization: ${REGISTRO_API_REGISTRO_AUTH_AUTHORIZATION}
+      grantType: ${REGISTRO_API_REGISTRO_AUTH_GRANTTYPE}
+      user: ${REGISTRO_API_REGISTRO_AUTH_USER}
+      # Secret
+      password: ${REGISTRO_API_REGISTRO_AUTH_PASS}
+
+service:
+  environment: ${SERVICE_ENVIRONMENT}
+logging.level.org.springframework.ws.client.MessageTracing: TRACE
+#logging.level.org.springframework.web.filter.CommonsRequestLoggingFilter: DEBUG
+#logging.level.org.springframework.ws.client.MessageTracing: TRACE
+#logging.level.org.hibernate.SQL: DEBUG
+#logging.level.org.hibernate.type.descriptor.sql.BasicBinder: TRACE

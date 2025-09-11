@@ -1,0 +1,100 @@
+logging.level.org.springframework.ws: TRACE
+server:
+  port: 11109
+  servlet:
+    context-path: /liquidaciones
+
+# THESE VALUES ARE NECESARY FOR PROXY CONFIGURATION ON VIGO         
+proxy:
+  host: medusa.ayto.vigo
+  port: 3128
+  user:
+  pass:
+  filter: .redsara.es
+
+dehu:
+  data:
+    receptor:
+      nif: P3605700H
+      name: Concello de Vigo
+    titular:
+      nif: P3605700H
+    docum:
+      unr: 9999
+  service:
+    keystorePath: C:\service_intermediacion\shared_conf\keystoreCVIGO.jks
+    keystorePassword: eMvVjr8r9J6DaB8b
+    certificateAlias: (lp_qsep_m_es_p12_344_1825_sw_kpsc)_p3605700h
+    certificatePassword: hUGwgT7CUJ2WqwPW
+    alfresco:
+      uri: https://docxeral.ayto.vigo.org/alfresco/cmisatom
+      user: rexistro.dehu
+      password: QCKY9MD3
+      uuidParentFolder: 9a3df830-4cd7-4bb0-a2e4-5cc70bd9ad88
+    readTimeoutMinutes: 5
+
+sujetos:
+  esbLoginUrl: https://esb.ayto.vigo:8243/services/wscvigoauth.wscvigoauthHttpsSoap12Endpoint
+  esbApp: sujetosdev
+  esbUser: imatia.sujetos
+  esbPassword: MKO578ED
+  baseUrl: http://esb.ayto.vigo:8080/wssujetosdev/sujetosdev
+  user: imatia
+  password: MKO578ED
+  aplicacionOrigen: GEM
+  origenDatosInteresado: DEHU
+
+xem:
+  usuario: rexistro.dehu
+  servicioDestino: 232
+  tramiteDehu: DEHU
+
+  ##### Base datos de PRE
+
+spring:
+  datasource:
+    url: jdbc:informix-sqli://172.26.15.200:9088/expedientes:INFORMIXSERVER=sla_1
+    username: informix
+    password: 14f02m1x+0-.
+    driver-class-name: com.informix.jdbc.IfxDriver
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        generate_statistics: false
+        ddl-auto: none
+  mail:
+    test-connection: true
+    password: rox2langen6Fu]o7
+    host: smtp.office365.com
+    port: 587
+    username: mailtest@imatia.com
+    protocol: smtp
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+mail:
+  recipient: jaime.pineiro@imatia.com
+  data:
+    subject: "Ejecución del proceso automático de descarga de notificaciones y comunicaciones de la DEHU"
+
+registro:
+  api:
+    codigoOficina: O00009358
+    descripcionOficina: REGISTRO GENERAL DEL AYUNTAMIENTO DE VIGO
+    codigoUnidadTramitadora: L01360577
+    descripcionUnidadTramitadora: AYUNTAMIENTO DE VIGO
+    loginUrl: https://imatiasir-des.ayto.vigo:11543/auth
+    baseUrl: http://imatiasir-des.ayto.vigo:11180
+    registroUrl: http://imatiasir-des.ayto.vigo:11180/registro/registro
+    auth:
+      authorization: Basic cmVnaXN0cm86OEZqa2s1OWJYS3dzOGJtTU5GWkI=
+      grantType: password
+      user: rexistro.dehu
+      password: QCKY9MD3
+
+
+service:
+  environment: loc

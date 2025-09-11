@@ -1,0 +1,62 @@
+
+package com.imatia.cividas.registro.lema.wsdl.respuestapeticionacceso;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * <p>Clase Java para AnexoReferencia complex type.
+ * 
+ * <p>El siguiente fragmento de esquema especifica el contenido que se espera que haya en esta clase.
+ * 
+ * <pre>
+ * &lt;complexType name="AnexoReferencia"&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;extension base="{http://administracion.gob.es/punto-unico-notificaciones/respuestaPeticionAcceso}DetalleAnexo"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="referenciaDocumento" type="{http://www.w3.org/2001/XMLSchema}base64Binary"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/extension&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "AnexoReferencia", propOrder = {
+    "referenciaDocumento"
+})
+public class AnexoReferencia
+    extends DetalleAnexo
+{
+
+    @XmlElement(required = true)
+    protected byte[] referenciaDocumento;
+
+    /**
+     * Obtiene el valor de la propiedad referenciaDocumento.
+     * 
+     * @return
+     *     possible object is
+     *     byte[]
+     */
+    public byte[] getReferenciaDocumento() {
+        return referenciaDocumento;
+    }
+
+    /**
+     * Define el valor de la propiedad referenciaDocumento.
+     * 
+     * @param value
+     *     allowed object is
+     *     byte[]
+     */
+    public void setReferenciaDocumento(byte[] value) {
+        this.referenciaDocumento = value;
+    }
+
+}
